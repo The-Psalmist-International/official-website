@@ -42,7 +42,7 @@ export default function UpcomingService({ onLight = false, banner = false }: { o
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-[#dfcbf1] transition-transform delay-150 duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />
       <span className="relative z-10 flex w-full items-center justify-between gap-4 transition-[transform,opacity] duration-300 ease-out group-hover:-translate-y-16 group-hover:opacity-0 group-focus-visible:-translate-y-16 group-focus-visible:opacity-0 motion-reduce:transition-none">
         <span className="min-w-0">
-          <span className="mb-1 block text-[10px] font-medium uppercase tracking-[.12em] opacity-65"><CmsText id="components/UpcomingService:5f1a2542e4e4ca5e" fallback="Upcoming" /></span>
+          <span className="mb-1 block text-[10px] font-medium uppercase tracking-[.12em] opacity-85"><CmsText id="components/UpcomingService:5f1a2542e4e4ca5e" fallback="Upcoming" /></span>
           <span className="block text-sm font-medium">{service ? `${service.name} with Sir Elorm` : "Weekly service"}</span>
         </span>
         <span className="shrink-0 text-right text-xs font-semibold tabular-nums" aria-label={service ? `${service.wait} seconds until the service` : "Loading countdown"}>
