@@ -1,6 +1,7 @@
 "use client";
 
 import { useCmsCollection } from '@/components/cms/ContentProvider';
+import { churchDirectionsUrl } from '@/lib/location';
 import CmsText from '@/components/cms/CmsText';
 import CmsLink from '@/components/cms/CmsLink';
 import Image from "@/components/cms/CmsImage";
@@ -55,7 +56,7 @@ export default function GlobalPresence() {
             <h2 id="presence-title" className="text-4xl font-normal leading-[1.08] tracking-[-.035em] sm:text-5xl lg:text-6xl"><CmsText id="components/GlobalPresence:4ad6f1ac7e223c36" fallback="One church, across nations." /></h2>
             <p className="mt-5 max-w-[480px] text-base leading-relaxed text-stone-500"><CmsText id="components/GlobalPresence:08c514530066992d" fallback="Across borders, we gather as one family to worship, grow in the Word, and reveal the witness of God to the nations." /></p>
           </div>
-          <CmsLink href="https://share.google/ONIqoMH5HO69gJyGj" target="_blank" rel="noopener noreferrer" className="site-button group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-8 self-start overflow-hidden border border-black/15 px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 sm:self-auto">
+          <CmsLink href={churchDirectionsUrl} target="_blank" rel="noopener noreferrer" className="site-button group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-8 self-start overflow-hidden border border-black/15 px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 sm:self-auto">
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-[#b897da] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-[#c9abe6] transition-transform delay-75 duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-[#dfcbf1] transition-transform delay-150 duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" /><CmsText id="components/GlobalPresence:cb3f33576b181310" fallback="Join us " /><span aria-hidden="true">&#8594;</span>

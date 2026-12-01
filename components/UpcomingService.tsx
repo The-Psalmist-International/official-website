@@ -4,6 +4,7 @@ import CmsText from '@/components/cms/CmsText';
 import CmsLink from '@/components/cms/CmsLink';
 import { useCmsCollection } from "@/components/cms/ContentProvider";
 import { useEffect, useState } from "react";
+import { churchDirectionsUrl } from "@/lib/location";
 
 const fallbackServices = [
   { name: "Midweek Service", day: 3, minute: 19 * 60 + 30, time: "7:30pm", dayName: "Wednesday" },
@@ -28,14 +29,14 @@ export default function UpcomingService({ onLight = false, banner = false }: { o
     return () => window.clearInterval(timer);
   }, [services]);
 
-  if (banner) return <CmsLink href="https://share.google/ONIqoMH5HO69gJyGj" target="_blank" rel="noopener noreferrer" aria-label={`Upcoming: ${service ? `${service.name}, ${service.dayName} at ${service.time}. ` : ''}Get directions to Mountain of Light Auditorium`} style={{ borderRadius: 0 }} className="flex h-16 w-full items-center justify-between gap-3 border-b border-[#49345f]/15 bg-[#eee5f6] px-5 text-[#49345f] focus-visible:outline-2 focus-visible:outline-offset-[-4px]">
-    <span className="min-w-0"><span className="block text-[10px] font-medium uppercase tracking-[.12em] opacity-85"><CmsText id="components/UpcomingService:5f1a2542e4e4ca5e" fallback="Upcoming" /></span><span className="mt-1 block text-xs font-medium leading-snug">{service ? service.name : 'Weekly service'}</span></span>
+  if (banner) return <CmsLink href={churchDirectionsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${service ? `${service.name}, ${service.dayName} at ${service.time}. ` : ''}Get directions to Mountain of Light Auditorium`} style={{ borderRadius: 0 }} className="flex h-16 w-full items-center justify-between gap-3 border-b border-[#49345f]/15 bg-[#eee5f6] px-5 text-[#49345f] focus-visible:outline-2 focus-visible:outline-offset-[-4px]">
+    <span className="min-w-0"><span className="block text-[10px] font-medium uppercase tracking-[.12em] opacity-65"><CmsText id="components/UpcomingService:5f1a2542e4e4ca5e" fallback="Upcoming" /></span><span className="mt-1 block text-xs font-medium leading-snug">{service ? service.name : 'Weekly service'}</span></span>
     <span className="ml-auto shrink-0 text-right text-xs">{service ? <>{service.dayName}<br /><span className="font-medium">{service.time}</span></> : 'View directions'}</span>
     <span aria-hidden="true" className="ml-1 flex size-8 shrink-0 items-center justify-center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7" /></svg></span>
   </CmsLink>;
 
   return (
-    <CmsLink href="https://share.google/ONIqoMH5HO69gJyGj" target="_blank" rel="noopener noreferrer" aria-label={`Upcoming: ${service ? `${service.name} with Sir Elorm, ${service.dayName} at ${service.time}. ` : ""}Get directions to Mountain of Light Auditorium`} style={{ borderRadius: 0 }} className={`group relative flex min-h-16 w-full items-center overflow-hidden px-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#49345f] ${banner ? "border-b border-[#49345f]/15 bg-[#eee5f6] text-[#49345f]" : `border-l ${onLight ? "border-black/15 text-black" : "border-white/15 text-white"} bg-transparent lg:w-[440px] lg:shrink-0`}`}>
+    <CmsLink href={churchDirectionsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${service ? `${service.name} with Sir Elorm, ${service.dayName} at ${service.time}. ` : ""}Get directions to Mountain of Light Auditorium`} style={{ borderRadius: 0 }} className={`group relative flex min-h-16 w-full items-center overflow-hidden px-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#49345f] ${banner ? "border-b border-[#49345f]/15 bg-[#eee5f6] text-[#49345f]" : `border-l ${onLight ? "border-black/15 text-black" : "border-white/15 text-white"} bg-transparent lg:w-[440px] lg:shrink-0`}`}>
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-[#b897da] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-[#c9abe6] transition-transform delay-75 duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-[#dfcbf1] transition-transform delay-150 duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />

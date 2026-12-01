@@ -19,108 +19,6 @@ const fallbackleaders: Leader[] = [
         name: 'Reverend Elorm John Tetteh',
         role: 'Global Lead & Setman',
         image: '/assets/IMG_7172.JPG',
-      },
-      {
-        id: '2',
-        name: 'Joseph Blay Mensah',
-        role: 'Administrator',
-        image: '/assets/IMG_7174.JPG',
-      },
-      {
-        id: '3',
-        name: 'Bishop Derek Agbeko',
-        role: 'Assistant Administrator',
-        image: '/assets/IMG_7178.JPG',
-      },
-      {
-        id: '4',
-        name: 'Episcopal Leader',
-        role: 'Assistant Administrator',
-        image: '/assets/IMG_7191.JPG',
-      },
-      {
-        id: '5',
-        name: 'Pastor Michael Brown',
-        role: 'Campus Ministry Coordinator',
-        image: '/assets/IMG_7194.JPG',
-      },
-      {
-        id: '6',
-        name: 'Sarah Mensah',
-        role: 'Discipleship Lead',
-        image: '/assets/IMG_7234.JPG',
-      },
-      {
-        id: '7',
-        name: 'David Osei',
-        role: 'Outreach & Community Lead',
-        image: '/assets/IMG_7237.JPG',
-      },
-      {
-        id: '8',
-        name: 'Grace Ampofo',
-        role: 'Worship Coordinator',
-        image: '/assets/IMG_7255.JPG',
-      },
-      {
-        id: '9',
-        name: 'Elder Joshua Mensah',
-        role: 'Chief Intercessor',
-        image: '/assets/IMG_7283.JPG',
-      },
-      {
-        id: '10',
-        name: 'Minister Samuel Addo',
-        role: 'Prophetic Watchman',
-        image: '/assets/IMG_7289.JPG',
-      },
-      {
-        id: '11',
-        name: 'Daniel Kojo',
-        role: 'Night Watch Coordinator',
-        image: '/assets/IMG_7294.JPG',
-      },
-      {
-        id: '12',
-        name: 'Lady Pastor Deborah',
-        role: 'Lead Intercessor',
-        image: '/assets/IMG_7255.JPG',
-      },
-      {
-        id: '13',
-        name: 'Minister Abigail Boateng',
-        role: 'Altar Ministry Coordinator',
-        image: '/assets/IMG_7295.JPG',
-      },
-      {
-        id: '14',
-        name: 'Pastor Peter Kwakye',
-        role: 'Global Missions Director',
-        image: '/assets/IMG_6718.JPG',
-      },
-      {
-        id: '15',
-        name: 'Timothy Ansah',
-        role: 'Unreached Nations Coordinator',
-        image: '/assets/IMG_6744.JPG',
-      },
-      {
-        id: '16',
-        name: 'Minister Caleb Arthur',
-        role: '24/7 Prayer Hub Lead',
-        image: '/assets/IMG_6756.JPG',
-      },
-      {
-        id: '17',
-        name: 'Esther Appiah',
-        role: 'Spiritual Formation Lead',
-        image: '/assets/IMG_6776.JPG',
-      },
-      {
-        id: '18',
-        name: 'Pasteur Jean-Paul Koffi',
-        role: 'Francophone Ministry Lead',
-        image: '/assets/IMG_7139.JPG',
       }
 ];
 
@@ -154,7 +52,7 @@ export default function LeadershipSection() {
           </div>
         </motion.article>
 
-        <div id="leaders-grid" className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6">
+        {otherLeaders.length > 0 && <div id="leaders-grid" className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6">
           {otherLeaders.map(leader => (
             <motion.article key={leader.id} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: reduced ? 0 : .5, ease: [.22, 1, .36, 1] }} className="site-card group p-3">
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#eee5f6]">
@@ -166,7 +64,7 @@ export default function LeadershipSection() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </div>}
       </div>
     </section>
   );
