@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { churchDirectionsUrl } from '@/lib/location';
 import { motion } from 'framer-motion';
 
 type EventInfo = {
@@ -18,14 +19,14 @@ const EVENT_CONFIG = {
     dayName: 'Saturday',
     time: '2:00 PM',
     location: 'Mountain of light Auditorium',
-    link: 'https://share.google/ONIqoMH5HO69gJyGj',
+    link: churchDirectionsUrl,
   },
   midweek: {
     name: 'Midweek Service',
     dayName: 'Wednesday',
     time: '7:00 PM',
     location: 'Mountain of light Auditorium',
-    link: 'https://share.google/ONIqoMH5HO69gJyGj',
+    link: churchDirectionsUrl,
   },
 };
 
