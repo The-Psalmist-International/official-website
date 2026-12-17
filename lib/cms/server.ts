@@ -11,7 +11,7 @@ export const getCmsContent = cache(async (): Promise<CmsSnapshot> => {
   try {
     // Next owns the cache so a publish webhook does not refill ISR with stale CDN data.
     const client = createClient({ projectId, dataset, apiVersion: '2025-02-19', perspective: 'published', useCdn: false, token: process.env.SANITY_API_READ_TOKEN, timeout: 4000, maxRetries: 0 });
-    const documents = await client.fetch<Array<Record<string, unknown>>>(`*[_type in ["pageCopy", "siteMedia", "siteLink", "pageSeo"] || _type match "collection_*"]{_type,entries,key,source,href,alt,title,description,"url":image.asset->url,"items":select(key in ["missionGallery","introFrames"] => items,items[]{...,"image":coalesce(imageAsset.asset->url,image),"src":coalesce(srcAsset.asset->url,src),"pdfUrl":coalesce(pdfAsset.asset->url,pdfUrl)})}`, {}, { next: { revalidate: 300, tags: ['site-content'] } });
+    const documents = await client.fetch<Array<Record<string, unknown>>>(`*[_type in ["pageCopy", "siteMedia", "siteLink", "pageSeo"] || _type match "collection_*"]{_type,entries,key,source,href,alt,title,description,"url":image.asset->url,"uploads":items[_type == "image"].asset->url,"items":select(key in ["missionGallery","introFrames"] => items,items[]{...,"image":coalesce(imageAsset.asset->url,image),"src":coalesce(srcAsset.asset->url,src),"pdfUrl":coalesce(pdfAsset.asset->url,pdfUrl)})}`, {}, { next: { revalidate: 300, tags: ['site-content'] } });
     for (const doc of documents) {
       if (doc._type === "pageSeo" && typeof doc.key === "string") result.seo[doc.key] = { title: typeof doc.title === "string" ? doc.title : undefined, description: typeof doc.description === "string" ? doc.description : undefined };
       if (doc._type === 'pageCopy' && Array.isArray(doc.entries)) {
@@ -25,7 +25,11 @@ export const getCmsContent = cache(async (): Promise<CmsSnapshot> => {
         const href = safeContentUrl(doc.href, '');
         if (href) result.links[doc.source] = href;
       }
-      if (typeof doc._type === 'string' && doc._type.startsWith('collection_') && typeof doc.key === 'string' && Array.isArray(doc.items)) result.collections[doc.key] = doc.items;
+      if (typeof doc._type === 'string' && doc._type.startsWith('collection_') && typeof doc.key === 'string' && Array.isArray(doc.items)) {
+        // Uploaded photos come back as URLs; older text paths stay usable until they are replaced.
+        const uploads = Array.isArray(doc.uploads) ? doc.uploads.filter((url): url is string => typeof url === 'string' && safeContentUrl(url, '') !== '') : [];
+        result.collections[doc.key] = uploads.length ? uploads : doc.items;
+      }
     }
     return result;
   } catch {
