@@ -1,6 +1,9 @@
 import { defineArrayMember, defineField, defineType, type FieldDefinition, type SchemaTypeDefinition } from 'sanity';
 import collections from '@/content/cms-collections.json';
 
+// Collections the content team fills by uploading photos rather than typing paths.
+export const imageUploadCollections = ['missionGallery', 'introFrames'];
+
 const title = (value: string) => value.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase());
 const collectionTypes: SchemaTypeDefinition[] = Object.entries(collections).map(([key, items]) => {
   const sample = items[0];
@@ -19,7 +22,9 @@ const collectionTypes: SchemaTypeDefinition[] = Object.entries(collections).map(
     name: `collection_${key}`, title: title(key), type: 'document',
     fields: [
       defineField({ name: 'key', title: 'Collection', type: 'string', initialValue: key, readOnly: true, validation: rule => rule.required() }),
-      defineField({ name: 'items', title: 'Items (drag to reorder)', type: 'array', validation: rule => rule.min(1), of: [stringItems ? defineArrayMember({ type: 'string' }) : defineArrayMember({
+      imageUploadCollections.includes(key)
+        ? defineField({ name: 'items', title: 'Photos (drag to reorder)', type: 'array', description: 'Upload or drag photos here. Leave empty to use the built-in website photos.', options: { layout: 'grid' }, of: [defineArrayMember({ type: 'image', options: { hotspot: true } })] })
+        : defineField({ name: 'items', title: 'Items (drag to reorder)', type: 'array', validation: rule => rule.min(1), of: [stringItems ? defineArrayMember({ type: 'string' }) : defineArrayMember({
         type: 'object', name: `${key}Item`, fields,
         preview: { select: { title: 'name', titleAlt: 'title', label: 'label', subtitle: 'role', media: 'imageAsset' }, prepare: ({ title: name, titleAlt, label, subtitle, media }) => ({ title: name || titleAlt || label || title(key), subtitle, media }) },
       })] }),

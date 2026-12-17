@@ -83,12 +83,18 @@ test('server merges published content without applying empty copy or unsafe link
       { _type: 'pageCopy', entries: [{ key: 'heading', text: 'Published heading' }, { key: 'empty', text: '' }, null] },
       { _type: 'siteLink', source: '/', href: 'javascript:alert(1)' },
       { _type: 'collection_leaders', key: 'leaders', items: [{ name: 'New leader' }] },
+      { _type: 'collection_missionGallery', key: 'missionGallery', items: [{ _type: 'image' }], uploads: ['https://cdn.sanity.io/images/x/y/photo.jpg', null] },
+      { _type: 'collection_introFrames', key: 'introFrames', items: ['IMG_1.JPG'], uploads: [] },
+      { _type: 'collection_resources', key: 'resources', items: [{ title: 'Guide' }], uploads: null },
     ]);
     const result = await server.getCmsContent();
     assert.equal(result.copy.heading, 'Published heading');
     assert.equal(result.copy.empty, undefined);
     assert.equal(result.links['/'], undefined);
     assert.equal(result.collections.leaders[0].name, 'New leader');
+    assert.deepEqual(result.collections.missionGallery, ['https://cdn.sanity.io/images/x/y/photo.jpg']);
+    assert.deepEqual(result.collections.introFrames, ['IMG_1.JPG']);
+    assert.equal(result.collections.resources[0].title, 'Guide');
   } finally {
     for (const [index, name] of ['NEXT_PUBLIC_SANITY_PROJECT_ID', 'NEXT_PUBLIC_SANITY_DATASET'].entries()) { if (previous[index] === undefined) delete process.env[name]; else process.env[name] = previous[index]; }
   }
