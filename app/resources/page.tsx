@@ -25,7 +25,7 @@ export default async function ResourcesPage() {
   return <main>
     <HomepageMotion />
     <ResourceShelfHero resources={resources} />
-    <section id="library" data-nav-theme="light" aria-labelledby="library-title" className="scroll-mt-36 bg-white px-6 py-20 text-[#24132e] sm:px-12 sm:py-28 lg:px-20">
+    <section id="library" data-nav-theme="light" aria-labelledby="library-title" className="scroll-mt-36 overflow-x-clip bg-white px-6 py-20 text-[#24132e] sm:px-12 sm:py-28 lg:px-20">
       <div className="mx-auto max-w-[1376px]">
         <div className="mb-16 grid gap-6 md:grid-cols-2 md:items-end">
           <h2 id="library-title" className="text-[clamp(2.5rem,4.5vw,4.75rem)] leading-[1.04] tracking-[-.045em]"><CmsText id="app/resources/page:2988927b36704f59" fallback="Resources for your walk." /></h2>
