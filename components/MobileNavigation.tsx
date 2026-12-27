@@ -4,6 +4,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Link from '@/components/cms/CmsLink';
 import CmsText from '@/components/cms/CmsText';
+import { externalLinkProps } from '@/lib/cms/types';
 
 interface Props {
   open: boolean;
@@ -43,7 +44,7 @@ export default function MobileNavigation({ open, onClose, pathname, links, trigg
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 py-10 sm:px-10" style={{ paddingBottom: 'max(40px, env(safe-area-inset-bottom))' }}>
         <nav aria-label="Mobile navigation" className="my-auto flex flex-col items-start gap-5 sm:gap-7">
           {links.map((link, index) => <motion.div key={link.href} initial={false} animate={{ opacity: open ? 1 : 0, x: reduced ? 0 : open ? 0 : -40, filter: reduced || open ? 'blur(0px)' : 'blur(4px)' }} transition={{ duration: reduced ? 0 : open ? .45 : .15, delay: reduced || !open ? 0 : index * .07, ease: [.25, 1, .5, 1] }}>
-            <Link href={link.href} onClick={onClose} aria-current={pathname === link.href ? 'page' : undefined} className={`inline-flex min-h-11 items-center text-[clamp(2rem,7vw,3rem)] font-medium leading-tight tracking-[-.035em] transition-opacity hover:opacity-55 active:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-4 ${pathname === link.href ? 'text-[#75538f]' : 'text-[#24132e]'}`}>{link.label}</Link>
+            <Link href={link.href} {...externalLinkProps(link.href)} onClick={onClose} aria-current={pathname === link.href ? 'page' : undefined} className={`inline-flex min-h-11 items-center text-[clamp(2rem,7vw,3rem)] font-medium leading-tight tracking-[-.035em] transition-opacity hover:opacity-55 active:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-4 ${pathname === link.href ? 'text-[#75538f]' : 'text-[#24132e]'}`}>{link.label}</Link>
           </motion.div>)}
         </nav>
       </div>

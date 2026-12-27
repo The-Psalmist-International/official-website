@@ -33,7 +33,17 @@ const collectionTypes: SchemaTypeDefinition[] = Object.entries(collections).map(
   });
 });
 
+const photoSlot = (name: string, label: string, description: string) => defineField({
+  name, title: label, type: 'image', description: `${description} Upload or drag a photo here. Leave empty to use the built-in photo.`,
+  options: { hotspot: true, accept: 'image/*' },
+  fields: [defineField({ name: 'alt', title: 'Photo description', type: 'string', description: 'A short description for people using screen readers.' })],
+});
+
 export const schemaTypes: SchemaTypeDefinition[] = [
+  defineType({ name: 'pagePhotos', title: 'Hero & contact photos', type: 'document', fields: [
+    photoSlot('homeHero', 'Homepage hero photo', 'The full-screen photo at the top of the homepage. A wide landscape photo works best.'),
+    photoSlot('contactPhoto', 'Contact page photo', 'The photo beside the enquiry form on the contact page.'),
+  ], preview: { prepare: () => ({ title: 'Hero & contact photos' }) } }),
   defineType({ name: 'pageSeo', title: 'Page titles & descriptions', type: 'document', fields: [
     defineField({ name: 'key', title: 'Page', type: 'string', readOnly: true }),
     defineField({ name: 'title', title: 'Browser / search title', type: 'string' }),

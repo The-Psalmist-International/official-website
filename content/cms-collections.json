@@ -172,6 +172,14 @@
       "background": "#eee5f6",
       "image": "/assets/landmarks/nigeria.svg",
       "imageClass": "-right-3 -bottom-2 h-[290px] w-[425px] lg:h-[325px] lg:w-[475px]"
+    },
+    {
+      "name": "Italy",
+      "region": "Southern Europe",
+      "landmark": "Leaning Tower, Pisa",
+      "background": "#eee5f6",
+      "image": "/assets/landmarks/italy.svg",
+      "imageClass": "-right-5 -bottom-2 h-[320px] w-[225px] lg:h-[365px] lg:w-[260px]"
     }
   ],
   "visionMission": [
@@ -364,6 +372,10 @@
     {
       "label": "The testimony wall",
       "href": "/testimony-wall"
+    },
+    {
+      "label": "Shop",
+      "href": "https://thewitness-collection.com"
     }
   ],
   "testimonies": [
@@ -486,6 +498,10 @@
     {
       "label": "Contact",
       "href": "/contact"
+    },
+    {
+      "label": "Shop",
+      "href": "https://thewitness-collection.com"
     }
   ],
   "publishingSettings": [

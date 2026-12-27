@@ -9,6 +9,7 @@
     "lint": "eslint",
     "cms:seed": "node scripts/seed-sanity.mjs",
     "cms:seed:check": "node scripts/seed-sanity.mjs --dry-run",
+    "cms:add-shop-italy": "node scripts/add-shop-and-italy.mjs",
     "test:cms": "node --test tests/cms.test.cjs"
   },
   "dependencies": {

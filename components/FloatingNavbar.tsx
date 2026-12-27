@@ -4,6 +4,7 @@ import CmsText from '@/components/cms/CmsText';
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from '@/components/cms/CmsLink';
 import { usePathname } from "next/navigation";
+import { externalLinkProps } from "@/lib/cms/types";
 
 import { useCmsCollection } from "@/components/cms/ContentProvider";
 import contentCollections from "@/content/cms-collections.json";
@@ -81,7 +82,7 @@ export default function FloatingNavbar() {
         <div className="flex items-stretch">
           <Link href="/" className="flex min-h-16 items-center pr-6 text-sm font-medium tracking-tight sm:pr-10"><CmsText id="components/FloatingNavbar:0e603afb4d23eed1" fallback="The Martyrs Church" /></Link>
           <div className="hidden items-stretch lg:flex">
-            {items.map(item => destinations[item] ? <Link key={item} href={destinations[item]} aria-current={pathname === (destinations[item]) ? "page" : undefined} style={{ borderRadius: 0 }} className={`flex min-h-16 items-center gap-2 border-l ${onLight ? "border-black/15" : "border-white/15"} px-6 text-sm font-medium transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-[-4px]`}>{item}</Link> : <button key={item} type="button" aria-disabled="true" style={{ borderRadius: 0 }} className={`group flex items-center gap-2 border-l ${onLight ? "border-black/15" : "border-white/15"} px-6 text-sm font-medium`}>{item}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" className="shrink-0 -translate-x-2 opacity-0 transition-[transform,opacity] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"><path d="m5 3 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></button>)}
+            {items.map(item => destinations[item] ? <Link key={item} href={destinations[item]} {...externalLinkProps(destinations[item])} aria-current={pathname === (destinations[item]) ? "page" : undefined} style={{ borderRadius: 0 }} className={`flex min-h-16 items-center gap-2 border-l ${onLight ? "border-black/15" : "border-white/15"} px-4 2xl:px-6 text-sm font-medium transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-[-4px]`}>{item}</Link> : <button key={item} type="button" aria-disabled="true" style={{ borderRadius: 0 }} className={`group flex items-center gap-2 border-l ${onLight ? "border-black/15" : "border-white/15"} px-4 2xl:px-6 text-sm font-medium`}>{item}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" className="shrink-0 -translate-x-2 opacity-0 transition-[transform,opacity] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"><path d="m5 3 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></button>)}
           </div>
         </div>
         <div className="ml-auto flex items-center gap-2 pr-4">
