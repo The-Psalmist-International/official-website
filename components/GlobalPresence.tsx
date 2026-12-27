@@ -14,6 +14,7 @@ const fallbacklocations = [
   { name: "United States", region: "North America", landmark: "Statue of Liberty, New York", background: "#eee5f6", image: "/assets/landmarks/usa.svg", imageClass: "-right-5 -bottom-2 h-[320px] w-[225px] lg:h-[365px] lg:w-[260px]" },
   { name: "London", region: "United Kingdom", landmark: "Elizabeth Tower, London", background: "#eee5f6", image: "/assets/landmarks/london.svg", imageClass: "-right-8 -bottom-2 h-[325px] w-[245px] lg:h-[370px] lg:w-[280px]" },
   { name: "Nigeria", region: "West Africa", landmark: "National Theatre, Lagos", background: "#eee5f6", image: "/assets/landmarks/nigeria.svg", imageClass: "-right-3 -bottom-2 h-[290px] w-[425px] lg:h-[325px] lg:w-[475px]" },
+  { name: "Italy", region: "Southern Europe", landmark: "Leaning Tower, Pisa", background: "#eee5f6", image: "/assets/landmarks/italy.svg", imageClass: "-right-5 -bottom-2 h-[320px] w-[225px] lg:h-[365px] lg:w-[260px]" },
 ];
 
 function AnimatedLandmark({ src, label }: { src: string; label: string }) {

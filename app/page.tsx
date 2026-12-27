@@ -27,7 +27,7 @@ export default function HomePage() {
       <HomepageIntro />
       <HomepageMotion />
       <section data-nav-theme="hero" className="relative isolate flex min-h-svh items-end overflow-hidden bg-stone-950 text-white">
-        <Image src="/assets/church-bg-2.jpg" alt="Baptism at The Martyrs Church" fill priority sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
+        <Image slot="homeHero" src="/assets/church-bg-2.jpg" alt="Baptism at The Martyrs Church" fill priority sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/35 to-black/20" />
         <div className="grid w-full items-end gap-12 px-6 pb-10 pt-40 sm:px-12 sm:pb-14 lg:grid-cols-[1fr_280px] lg:gap-24">
           <div className="max-w-[720px]">

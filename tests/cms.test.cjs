@@ -81,6 +81,7 @@ test('server merges published content without applying empty copy or unsafe link
   try {
     const server = serverWith(async () => [
       { _type: 'pageCopy', entries: [{ key: 'heading', text: 'Published heading' }, { key: 'empty', text: '' }, null] },
+      { _type: 'pagePhotos', homeHero: { url: 'https://cdn.sanity.io/images/x/y/hero.jpg', alt: 'New hero', hotspot: { x: .25, y: .4 } }, contactPhoto: { url: null, alt: null, hotspot: null } },
       { _type: 'siteLink', source: '/', href: 'javascript:alert(1)' },
       { _type: 'collection_leaders', key: 'leaders', items: [{ name: 'New leader' }] },
       { _type: 'collection_missionGallery', key: 'missionGallery', items: [{ _type: 'image' }], uploads: ['https://cdn.sanity.io/images/x/y/photo.jpg', null] },
@@ -88,6 +89,8 @@ test('server merges published content without applying empty copy or unsafe link
       { _type: 'collection_resources', key: 'resources', items: [{ title: 'Guide' }], uploads: null },
     ]);
     const result = await server.getCmsContent();
+    assert.deepEqual(result.media['slot:homeHero'], { url: 'https://cdn.sanity.io/images/x/y/hero.jpg', alt: 'New hero', position: '25% 40%' });
+    assert.equal(result.media['slot:contactPhoto'], undefined);
     assert.equal(result.copy.heading, 'Published heading');
     assert.equal(result.copy.empty, undefined);
     assert.equal(result.links['/'], undefined);

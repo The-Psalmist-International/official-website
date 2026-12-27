@@ -36,6 +36,8 @@ one-time `prepare-cms.cjs` migration on already migrated source files.
 
 ## Editing
 
+- **Hero & contact photos:** upload the homepage hero and contact page photos.
+  Each is independent; leave one empty to use the built-in photo.
 - **Page & section copy:** headings, paragraphs, button copy, modal and form copy.
 - **Website images:** replace existing photo slots and supply alt text.
 - **Website links:** destinations for links already used by the website.
